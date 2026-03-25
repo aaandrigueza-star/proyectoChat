@@ -1,0 +1,17 @@
+body {
+    background: linear-gradient(to right, #111010, #373b37);
+    color: #222;
+}
+
+#contentWrap {
+    display: none;
+}
+
+.error {
+    color: red;
+}
+
+.whisper {
+    color: gray;
+    font-style: italic;
+}
