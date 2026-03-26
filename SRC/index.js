@@ -10,8 +10,8 @@ app.set('port', process.env.PORT || 3000);
 const server = http.createServer(app);
 const io = socketio(server);
 
-// conexión a MongoDB
-mongoose.connect('mongodb://127.0.0.1:27017/chat-database')
+//  conexión a MongoDB (CORREGIDO PARA RENDER)
+mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('Base de datos conectada'))
     .catch(err => console.log('Error DB:', err));
 
