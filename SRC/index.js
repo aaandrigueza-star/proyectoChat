@@ -10,7 +10,7 @@ app.set('port', process.env.PORT || 3000);
 const server = http.createServer(app);
 const io = socketio(server);
 
-//  conexión a MongoDB (CORREGIDO PARA RENDER)
+// Conexión a MongoDB (Render usa variable de entorno)
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('Base de datos conectada'))
     .catch(err => console.log('Error DB:', err));
