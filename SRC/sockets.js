@@ -61,6 +61,7 @@ module.exports = function (io) {
                 return;
             }
 
+            //  MENSAJES PRIVADOS
             if (msg.substr(0,3) === '/w ') {
 
                 msg = msg.substr(3);
@@ -71,19 +72,33 @@ module.exports = function (io) {
                     let mensaje = msg.substring(index + 1);
 
                     if (name in users) {
+
+                        //  Enviar al destinatario
                         users[name].emit('whisper', {
                             msg: mensaje,
-                            nick: socket.nickname
+                            nick: socket.nickname,
+                            privado: true
                         });
+
+                        //  Enviar también al emisor (TÚ)
+                        socket.emit('whisper', {
+                            msg: mensaje,
+                            nick: socket.nickname,
+                            privado: true,
+                            para: name
+                        });
+
                     } else {
                         if (cb) cb('Usuario no existe');
                     }
+
                 } else {
                     if (cb) cb('Mensaje inválido');
                 }
 
             } else {
 
+                // MENSAJES PÚBLICOS
                 try {
                     const newMsg = new chat({
                         msg: msg,
